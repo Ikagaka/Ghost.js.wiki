@@ -52,8 +52,6 @@ declare class Ghost {
   // 栞が error を吐いた場合、 reject(err: Error) してください。
 
   request( request: requestObject ): Promise<responseObject>;
-  // request は SHIORI/3.0 プロトコルの request 文字列です。
-  // Promiseの返り値タプルの第一要素は SHIORI/3.0 プロトコルの response 文字列です。
   // 栞が error を吐いた場合、 reject(err: Error) してください。
 
   unload(): Promise<Ghost>;

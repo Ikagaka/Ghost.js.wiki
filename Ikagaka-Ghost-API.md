@@ -20,6 +20,12 @@ ghost.load().then((ghost)=> {
 
 ## Ghost
 
+Ghost クラスは栞のラッパーです。
+
+この API 仕様を満たしていれば、栞はどこでどのように動いても構いません。
+
+たとえば、 栞は Web Server で動かし、入出力は XMLHttpRequest や WebSocket を用いるような栞も動作させられます。
+
 ```typescript
 declare class Ghost {
   constructor( directory: { [filePath: string]: ArrayBuffer; } );

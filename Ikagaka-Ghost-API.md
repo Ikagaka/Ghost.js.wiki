@@ -2,7 +2,12 @@
 
 Ikagaka Ghost API は WebBrowser ([HTML5](http://www.w3.org/TR/html5/), [DOM level 4](http://www.w3.org/TR/dom/), [ES6](http://wiki.ecmascript.org/doku.php?id=harmony:specification_drafts) 相当) 環境で伺かのGhostを動かすための API です。
 
-Ikagaka Ghost API は UI スレッドで動作します。[emscripten](https://github.com/kripken/emscripten)を使った栞を利用する場合、 UI スレッドをノンブロッキングに動作させるため、またGCを円滑に行うために[WebWorkers](http://www.w3.org/TR/workers/)の中でemscripten栞を動かし、Ghostクラスは Worker の UI スレッド側のインタフェースとして使うことをお勧めします。。
+Ikagaka Ghost API は UI スレッドで動作します。[emscripten](https://github.com/kripken/emscripten)を使った栞を利用する場合、 UI スレッドをノンブロッキングに動作させるため、またGCを円滑に行うために[WebWorkers](http://www.w3.org/TR/workers/)の中でemscripten栞を動かし、Ghostクラスは Worker の UI スレッド側のインタフェースとして使うことをお勧めします。
+
+## 栞の判別方法
+
+栞の判別はベースウェアが行います。
+
 
 ## Ikagaka Ghost API の使用例
 ```typescript

@@ -41,7 +41,8 @@ Ghost クラスは栞のラッパーです。
 declare class Ghost {
   constructor( directory: { [filePath: string]: ArrayBuffer; } );
   // コンストラクタです。
-  // ghost/masterフォルダ直下のdescript.txtのあるディレクトリのファイルを渡してください。
+  // ghost/masterフォルダ直下のdescript.txtのあるディレクトリのファイルが渡されます。
+  // directory["ghost/master/descript.txt"] instanceof ArrayBuffer
 
   load(): Promise<Ghost>;
   // Ghost はこのタイミングで栞を load してください。

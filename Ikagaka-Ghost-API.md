@@ -8,19 +8,10 @@ Ikagaka Ghost API は UI スレッドで動作します。[emscripten](https://g
 ```typescript
 var ghost = new Ghost(ghostDir);
 
-ghost.load()
-.then((ghost)=>{
-  ghost.request(
-    "GET SHIORI/3.0\r\n" +
-    "ID: OnBoot\r\n" +
-    "Sender: embryo\r\n" +
-    "Charset: Shift_JIS\r\n" +
-    "Reference0: 0\r\n" +
-    "\r\n"
-  );
+ghost.load().then((ghost)=> {
+  ghost.request({}) 
+  .then((response)=> console.log(response) );
 });
-
-
 ```
 
 # Ikagaka Ghost API 1.0 (Working Draft)
@@ -38,15 +29,18 @@ declare class Ghost {
   load(): Promise<Ghost>;
   // Ghost はこのタイミングで栞を load してください。
   // worker で栞を使う場合、このタイミングで directory を transferable として worker に渡してください。
+  // 栞が error を吐いた場合、 reject(err: Error) してください。
 
   request( request: requestObject ): Promise<responseObject>;
   // request は SHIORI/3.0 プロトコルの request 文字列です。
   // Promiseの返り値タプルの第一要素は SHIORI/3.0 プロトコルの response 文字列です。
+  // 栞が error を吐いた場合、 reject(err: Error) してください。
 
   unload(): Promise<Ghost>;
   // Ghost はこのタイミングで栞を unload してください。
   // worker で栞を使う場合、このタイミングで directory を transferable として UI スレッド側に返却してください。
   // この後、ベースウェアによるディレクトリの保存処理が始まります。
+  // 栞が error を吐いた場合、 reject(err: Error) してください。
 }
 ```
 

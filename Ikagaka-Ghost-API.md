@@ -23,7 +23,7 @@ ghost.load().then((ghost)=> {
 
 2015-01-28 時点の仕様草案です。
 
-※この仕様は策定中です。[Ikagaka Ghost API 1.0 (WD)議論スレッド]()も参照してください。
+※この仕様は策定中です。[Ikagaka Ghost API 1.0 (WD)議論スレッド](https://github.com/Ikagaka/Ghost.js/issues/13)も参照してください。
 質問、提案、ご意見お待ちしています。
 
 仕様の記述にはTypeScriptの型定義記法を利用しています。
